@@ -1,5 +1,6 @@
 import "./App.css";
 
+// ฟังก์ชัน Utility สำหรับดึงวันเวลาปัจจุบัน (สถานการณ์ที่ 3)
 function getCurrentDateTime() {
   const now = new Date();
   const year = now.getFullYear();
@@ -12,26 +13,43 @@ function getCurrentDateTime() {
 }
 
 function IntroSection() {
+  const articleStyles = {
+    container: "article",
+    title: "article-title",
+    body: "article-body",
+    link: "article-link"
+  };
+
   return (
-    <div>
-      <h3>TechUp Thailand</h3>
-      <p>เตรียมพบกับหลักสูตรปั้นคุณเป็น Software Developer ภายใน 4 เดือน</p>
-      <a href="https://www.techupth.com/" target="blank">
+    <div className={articleStyles.container}>
+      <h3 className={articleStyles.title}>TechUp Thailand</h3>
+      <p className={articleStyles.body}>
+        เตรียมพบกับหลักสูตรปั้นคุณเป็น Software Developer ภายใน 4 เดือน
+      </p>
+      <a 
+        className={articleStyles.link} 
+        href="https://www.techupth.com/" 
+        target="_blank"
+      >
         techupth.com
       </a>
-      {/* ให้แสดงวันเวลาด้วย Function `getCurrentDateTime` ที่กำหนดไว้ให้ */}
+      
+      {/* 🟢 เพิ่ม Element ใหม่ตามโจทย์ตรงนี้ได้เลยครับ */}
+      <div className="bootcamp-start-time">
+        วันเวลาเริ่มหลักสูตร คือ {getCurrentDateTime()}
+      </div>
     </div>
   );
 }
-
 function LoginForm() {
   return (
-    <div class="login-container">
-      <form class="login-form">
+    // สถานการณ์ที่ 2 - Todo 1: แก้ไข Attribute ให้ถูกต้องตามหลัก JSX (เปลี่ยน class -> className และ for -> htmlFor)
+    <div className="login-container">
+      <form className="login-form">
         <h2>Login</h2>
-        <label for="username">Username</label>
+        <label htmlFor="username">Username</label>
         <input type="text" id="username" name="username" />
-        <label for="password">Password</label>
+        <label htmlFor="password">Password</label>
         <input type="password" id="password" name="password" />
         <button type="submit">Login</button>
       </form>
